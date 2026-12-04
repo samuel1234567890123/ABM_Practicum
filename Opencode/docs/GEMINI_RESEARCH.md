@@ -31,6 +31,8 @@
 
 ## 3. Current Dashboard: Strengths and Gaps
 
+> Snapshot at the time of Gemini's read-only review. Section 11 lists what was implemented afterward.
+
 ### What it already does well
 
 - **Clean local orchestration:** `server.js` checks Docker container health (`checkContainer` on `juice-shop`), launches `zaproxy/zap-stable` with `--network container:juice-shop`, prevents overlapping runs (`409` conflict), and exposes clean JSON endpoints (`/api/status`, `/api/report`, `/api/history`, `/api/scan`, `/api/scan/status/:id`, `/api/knowledge`).
