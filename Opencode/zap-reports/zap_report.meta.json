@@ -1,0 +1,12 @@
+{
+  "target": "http://127.0.0.1:3000",
+  "scannedAt": "2026-12-04T06:23:18.750288428Z",
+  "generated": "Fri, 4 Dec 2026 06:23:18",
+  "zapVersion": "2.17.1",
+  "pass": 62,
+  "warn": 6,
+  "fail": 0,
+  "exitCode": 2,
+  "durationMs": 84563,
+  "source": "scan"
+}

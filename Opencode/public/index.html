@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZAP Security Dashboard</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">Z</div>
+        <div>
+          <h1>ZAP Security Dashboard</h1>
+          <p class="brand-sub" id="targetLabel">Loading target…</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="conn-dot" id="connDot" title="Container status"></span>
+        <span class="conn-text" id="connText">localhost</span>
+        <button class="btn btn-primary" id="scanBtn">
+          <span class="btn-spinner" hidden></span>
+          <span class="btn-label">Run New Scan</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="scan-panel" id="scanPanel" hidden>
+      <div class="scan-panel-head">
+        <div class="scan-status">
+          <span class="pulse" id="scanPulse"></span>
+          <span id="scanStatusText">Scan in progress…</span>
+        </div>
+        <button class="btn btn-ghost btn-small" id="toggleLogBtn">Hide log</button>
+      </div>
+      <pre class="scan-log" id="scanLog"></pre>
+    </section>
+
+    <section class="viewing-bar" id="viewingBar" hidden>
+      <span id="viewingText"></span>
+      <button class="btn btn-ghost btn-small" id="backToLatestBtn">Back to latest</button>
+    </section>
+
+    <section class="cards" aria-label="Scan summary">
+      <article class="card card-pass">
+        <div class="card-icon">✓</div>
+        <div class="card-body">
+          <span class="card-label">Passed</span>
+          <span class="card-value" id="passCount">—</span>
+          <span class="card-hint">Baseline checks passed</span>
+        </div>
+      </article>
+      <article class="card card-warn">
+        <div class="card-icon">!</div>
+        <div class="card-body">
+          <span class="card-label">Warnings</span>
+          <span class="card-value" id="warnCount">—</span>
+          <span class="card-hint">Needs attention</span>
+        </div>
+      </article>
+      <article class="card card-fail">
+        <div class="card-icon">✕</div>
+        <div class="card-body">
+          <span class="card-label">Failed</span>
+          <span class="card-value" id="failCount">—</span>
+          <span class="card-hint">High-risk findings</span>
+        </div>
+      </article>
+      <article class="card card-meta">
+        <div class="card-icon">◷</div>
+        <div class="card-body">
+          <span class="card-label">Last Scan</span>
+          <span class="card-value card-value-sm" id="lastScanValue">—</span>
+          <span class="card-hint" id="lastScanHint">No scan yet</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="findings-section">
+      <div class="section-head">
+        <div>
+          <h2>Findings <span class="diff-badge" id="diffBadge" hidden></span></h2>
+          <p class="section-sub" id="findingsSub">—</p>
+        </div>
+        <div class="filters">
+          <div class="search-wrap">
+            <span class="search-icon">⌕</span>
+            <input type="search" id="searchInput" placeholder="Search findings, descriptions, URLs…" autocomplete="off" />
+          </div>
+          <select id="riskFilter" aria-label="Filter by risk">
+            <option value="all">All risk levels</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+            <option value="Informational">Informational</option>
+          </select>
+          <select id="confidenceFilter" aria-label="Filter by confidence">
+            <option value="all">All confidence</option>
+            <option value="High">High confidence</option>
+            <option value="Medium">Medium confidence</option>
+            <option value="Low">Low confidence</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="findings-table">
+          <thead>
+            <tr>
+              <th class="col-risk">Risk</th>
+              <th>Finding</th>
+              <th class="col-count">Count</th>
+              <th class="col-conf">Confidence</th>
+              <th class="col-cwe">CWE</th>
+              <th class="col-desc">Description</th>
+            </tr>
+          </thead>
+          <tbody id="findingsBody"></tbody>
+        </table>
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-icon">◎</div>
+          <p id="emptyText">No findings match your filters.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="history-section">
+      <div class="section-head">
+        <div>
+          <h2>Scan History</h2>
+          <p class="section-sub">Click a scan to review its findings.</p>
+        </div>
+        <button class="btn btn-ghost btn-small" id="refreshHistoryBtn">Refresh</button>
+      </div>
+      <div class="history-list" id="historyList">
+        <div class="history-empty">Loading scan history…</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Local only · OWASP ZAP baseline · Juice Shop</span>
+      <span id="footerMeta"></span>
+    </footer>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "falsePositiveLikelihood": 15,
+  "severity": "Medium",
+  "confidence": "Medium",
+  "why": "ZAP plugin 10038 (CWE-693) flagged 5 GET endpoints on http://127.0.0.1:3000 as missing the Content-Security-Policy response header (ZAP risk: Medium, ZAP confidence: High). However, raw HTTP response headers, status codes, Content-Type values, and response bodies are missing from the finding data (all 5 instances have an empty evidence field). Additionally, instances 3-5 (/ftp/coupons_2013.md.bak, /ftp/encrypt.pyc, /sitemap.xml) appear to be non-HTML resources where CSP is less applicable than on the root and /ftp endpoints, and a meta-tag CSP cannot be ruled out without inspecting HTML responses.",
+  "verificationSteps": [
+    "Issue read-only GET requests to the 5 flagged URIs and inspect response status codes, Content-Type headers, and the presence of Content-Security-Policy or Content-Security-Policy-Report-Only headers.",
+    "Check HTML responses on rendered endpoints (such as http://127.0.0.1:3000 and /ftp) for a <meta http-equiv=\"Content-Security-Policy\"> element.",
+    "Verify whether any reverse proxy, load balancer, or application server component is omitting or stripping response headers."
+  ],
+  "remediation": [
+    "Configure the web server, application server, or reverse proxy (exact stack is not identified in the finding data) to emit a Content-Security-Policy header on HTML/document responses.",
+    "Roll out the policy in Content-Security-Policy-Report-Only mode first, review violation reports, and then switch to enforcement.",
+    "Prefer nonce- or hash-based script-src rules rather than broad domain allow-lists."
+  ],
+  "patchSnippet": "",
+  "residualRisk": "CSP is a defense-in-depth control that limits XSS and data-injection impact but does not fix underlying injection flaws; it also does not address potential file exposure suggested by the /ftp/coupons_2013.md.bak and /ftp/encrypt.pyc URIs, which require separate review."
+}

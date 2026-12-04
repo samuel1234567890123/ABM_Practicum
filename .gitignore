@@ -1,0 +1,42 @@
+# Operating System
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+Sam_ABM_Key.txt
+
+# Logs & Temporary Files
+*.log
+*.tmp
+*.temp
+tmp/
+temp/
+dist/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Node.js
+node_modules/
+
+# Vendored reference repos for the Fix & Learn knowledge base
+vendor/

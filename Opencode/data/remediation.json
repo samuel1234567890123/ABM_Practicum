@@ -1,0 +1,300 @@
+{
+  "generatedAt": "2026-12-04T06:03:37.512Z",
+  "sources": [
+    {
+      "name": "h4cker",
+      "repo": "https://github.com/The-Art-of-Hacking/h4cker",
+      "commit": "72e3da0fa1411ef754a5d61b59cb0f58bf64f5f4"
+    },
+    {
+      "name": "Ultimate-Cybersecurity-Resources",
+      "repo": "https://github.com/DhanushNehru/Ultimate-Cybersecurity-Resources",
+      "commit": "d0c05e526d3579d46584be26547e84d38bcbe48b"
+    }
+  ],
+  "stats": {
+    "topics": 6,
+    "links": 20
+  },
+  "topics": {
+    "csp": {
+      "label": "Content Security Policy (CSP)",
+      "summary": "ZAP found responses without a Content-Security-Policy header. CSP tells the browser which scripts, styles, frames, and other resources may load, which limits the impact of XSS and injection bugs.",
+      "steps": [
+        "Add a Content-Security-Policy response header at the web server or reverse proxy.",
+        "Roll it out in Content-Security-Policy-Report-Only mode first, review the violation reports, then enforce it.",
+        "Prefer nonce- or hash-based script-src rules over broad domain allow-lists."
+      ],
+      "informational": false,
+      "links": [
+        {
+          "title": "CodeGuard: CSP rules and a baseline policy",
+          "url": "https://github.com/The-Art-of-Hacking/h4cker/blob/72e3da0fa1411ef754a5d61b59cb0f58bf64f5f4/.github/skills/codeguard/rules/codeguard-0-client-side-web-security.md#L50",
+          "source": "h4cker",
+          "sourceLabel": "h4cker",
+          "kind": "Fix guide"
+        },
+        {
+          "title": "Security headers in Nginx, including CSP",
+          "url": "https://github.com/The-Art-of-Hacking/h4cker/blob/72e3da0fa1411ef754a5d61b59cb0f58bf64f5f4/cybersecurity-domains/cryptography-pki/cryptography-and-pki/tutorials/tls-ssl-guide.md#L623",
+          "source": "h4cker",
+          "sourceLabel": "h4cker",
+          "kind": "Config example"
+        },
+        {
+          "title": "CSP testing notes and bypass references",
+          "url": "https://github.com/The-Art-of-Hacking/h4cker/blob/72e3da0fa1411ef754a5d61b59cb0f58bf64f5f4/cybersecurity-domains/application-security/web-application-testing/README.md#L178",
+          "source": "h4cker",
+          "sourceLabel": "h4cker",
+          "kind": "Test notes"
+        },
+        {
+          "title": "OWASP Testing Guide v4 (PDF)",
+          "url": "https://github.com/DhanushNehru/Ultimate-Cybersecurity-Resources/blob/d0c05e526d3579d46584be26547e84d38bcbe48b/cybersecurity%20resources/pdf/Owasp%20Testing%20Guide%20v4%20(%20PDFDrive%20).pdf",
+          "source": "Ultimate-Cybersecurity-Resources",
+          "sourceLabel": "Ultimate-Cybersecurity-Resources",
+          "kind": "Further reading"
+        },
+        {
+          "title": "The Web Application Hacker's Handbook (PDF)",
+          "url": "https://github.com/DhanushNehru/Ultimate-Cybersecurity-Resources/blob/d0c05e526d3579d46584be26547e84d38bcbe48b/cybersecurity%20resources/pdf/The%20Web%20Application%20Hacker's%20Handbook%20-%20WordPress.com%20(%20PDFDrive%20).pdf",
+          "source": "Ultimate-Cybersecurity-Resources",
+          "sourceLabel": "Ultimate-Cybersecurity-Resources",
+          "kind": "Further reading"
+        }
+      ]
+    },
+    "cors": {
+      "label": "Cross-Origin Resource Sharing (CORS)",
+      "summary": "The app sends permissive cross-domain headers. A wildcard or reflected Origin together with credentials lets other sites read authenticated responses.",
+      "steps": [
+        "Replace Access-Control-Allow-Origin: * with an explicit allow-list of trusted origins.",
+        "Only send Access-Control-Allow-Credentials: true for an exact origin — never combined with *.",
+        "Validate the Origin header on the server and reject preflights from unknown origins."
+      ],
+      "informational": false,
+      "links": [
+        {
+          "title": "CodeGuard: CORS rules and misconfiguration checklist",
+          "url": "https://github.com/The-Art-of-Hacking/h4cker/blob/72e3da0fa1411ef754a5d61b59cb0f58bf64f5f4/.github/skills/codeguard/rules/codeguard-0-client-side-web-security.md#L85",
+          "source": "h4cker",
+          "sourceLabel": "h4cker",
+          "kind": "Fix guide"
+        },
+        {
+          "title": "API assessment: CORS checks (wildcard, credentials, reflection)",
+          "url": "https://github.com/The-Art-of-Hacking/h4cker/blob/72e3da0fa1411ef754a5d61b59cb0f58bf64f5f4/cybersecurity-domains/application-security/web-application-testing/api_security_assessment_README.md#L254",
+          "source": "h4cker",
+          "sourceLabel": "h4cker",
+          "kind": "Test checklist"
+        },
+        {
+          "title": "Hacking APIs (PDF)",
+          "url": "https://github.com/DhanushNehru/Ultimate-Cybersecurity-Resources/blob/d0c05e526d3579d46584be26547e84d38bcbe48b/cybersecurity%20resources/pdf/Hacking%20APIs%20Breaking%20Web%20Application%20Programming%20Interfaces%20(Corey%20J.%20Ball).pdf",
+          "source": "Ultimate-Cybersecurity-Resources",
+          "sourceLabel": "Ultimate-Cybersecurity-Resources",
+          "kind": "Further reading"
+        },
+        {
+          "title": "The Web Application Hacker's Handbook (PDF)",
+          "url": "https://github.com/DhanushNehru/Ultimate-Cybersecurity-Resources/blob/d0c05e526d3579d46584be26547e84d38bcbe48b/cybersecurity%20resources/pdf/The%20Web%20Application%20Hacker's%20Handbook%20-%20WordPress.com%20(%20PDFDrive%20).pdf",
+          "source": "Ultimate-Cybersecurity-Resources",
+          "sourceLabel": "Ultimate-Cybersecurity-Resources",
+          "kind": "Further reading"
+        }
+      ]
+    },
+    "coop-coep": {
+      "label": "Cross-Origin Isolation (COOP / COEP)",
+      "summary": "Cross-Origin-Opener-Policy (COOP) and Cross-Origin-Embedder-Policy (COEP) are missing or invalid. They isolate browsing contexts and enable cross-origin isolation, reducing XS-Leak and Spectre-style risks.",
+      "steps": [
+        "Set Cross-Origin-Opener-Policy: same-origin on HTML responses.",
+        "Set Cross-Origin-Embedder-Policy: require-corp (or credentialless) and add CORP/CORS headers to embedded resources.",
+        "Retest third-party embeds and popups after enabling — some will need a crossorigin attribute or CORP header."
+      ],
+      "informational": false,
+      "links": [
+        {
+          "title": "CodeGuard: COOP/COEP and XS-Leak controls",
+          "url": "https://github.com/The-Art-of-Hacking/h4cker/blob/72e3da0fa1411ef754a5d61b59cb0f58bf64f5f4/.github/skills/codeguard/rules/codeguard-0-client-side-web-security.md#L70",
+          "source": "h4cker",
+          "sourceLabel": "h4cker",
+          "kind": "Fix guide"
+        },
+        {
+          "title": "CodeGuard: browser isolation implementation checklist",
+          "url": "https://github.com/The-Art-of-Hacking/h4cker/blob/72e3da0fa1411ef754a5d61b59cb0f58bf64f5f4/.github/skills/codeguard/rules/codeguard-0-client-side-web-security.md#L106",
+          "source": "h4cker",
+          "sourceLabel": "h4cker",
+          "kind": "Checklist"
+        },
+        {
+          "title": "OWASP Testing Guide v4 (PDF)",
+          "url": "https://github.com/DhanushNehru/Ultimate-Cybersecurity-Resources/blob/d0c05e526d3579d46584be26547e84d38bcbe48b/cybersecurity%20resources/pdf/Owasp%20Testing%20Guide%20v4%20(%20PDFDrive%20).pdf",
+          "source": "Ultimate-Cybersecurity-Resources",
+          "sourceLabel": "Ultimate-Cybersecurity-Resources",
+          "kind": "Further reading"
+        }
+      ]
+    },
+    "dangerous-js": {
+      "label": "Dangerous JavaScript Functions",
+      "summary": "ZAP found JavaScript patterns that can become DOM-based XSS or code-execution sinks, such as eval, document.write, or assigning untrusted data to innerHTML.",
+      "steps": [
+        "Replace eval, new Function, and string-based setTimeout/setInterval with function callbacks.",
+        "Build DOM nodes with createElement and textContent instead of raw innerHTML/outerHTML.",
+        "If HTML is unavoidable, sanitize it with a maintained library such as DOMPurify and consider Trusted Types."
+      ],
+      "informational": false,
+      "links": [
+        {
+          "title": "CodeGuard: DOM-based XSS and dangerous sinks",
+          "url": "https://github.com/The-Art-of-Hacking/h4cker/blob/72e3da0fa1411ef754a5d61b59cb0f58bf64f5f4/.github/skills/codeguard/rules/codeguard-0-client-side-web-security.md#L38",
+          "source": "h4cker",
+          "sourceLabel": "h4cker",
+          "kind": "Fix guide"
+        },
+        {
+          "title": "CodeGuard: avoid dangerous language functions",
+          "url": "https://github.com/The-Art-of-Hacking/h4cker/blob/72e3da0fa1411ef754a5d61b59cb0f58bf64f5f4/.github/skills/codeguard/rules/codeguard-0-framework-and-languages.md#L58",
+          "source": "h4cker",
+          "sourceLabel": "h4cker",
+          "kind": "Fix guide"
+        },
+        {
+          "title": "Real-World Bug Hunting (PDF)",
+          "url": "https://github.com/DhanushNehru/Ultimate-Cybersecurity-Resources/blob/d0c05e526d3579d46584be26547e84d38bcbe48b/cybersecurity%20resources/pdf/Real-World%20Bug%20Hunting_%20A%20Field%20Guide%20to%20Web%20Hacking%20Real-World%20Bug%20Hunting_%20A%20Field%20Guide%20to%20Web%20Hacking%20(%20PDFDrive%20).pdf",
+          "source": "Ultimate-Cybersecurity-Resources",
+          "sourceLabel": "Ultimate-Cybersecurity-Resources",
+          "kind": "Further reading"
+        },
+        {
+          "title": "The Web Application Hacker's Handbook (PDF)",
+          "url": "https://github.com/DhanushNehru/Ultimate-Cybersecurity-Resources/blob/d0c05e526d3579d46584be26547e84d38bcbe48b/cybersecurity%20resources/pdf/The%20Web%20Application%20Hacker's%20Handbook%20-%20WordPress.com%20(%20PDFDrive%20).pdf",
+          "source": "Ultimate-Cybersecurity-Resources",
+          "sourceLabel": "Ultimate-Cybersecurity-Resources",
+          "kind": "Further reading"
+        }
+      ]
+    },
+    "caching": {
+      "label": "HTTP Caching Policy",
+      "summary": "ZAP reports storable or cacheable responses. That is often fine for static assets, but sensitive responses need explicit cache rules to avoid leaking data through shared caches or browser history.",
+      "steps": [
+        "For authenticated or sensitive responses, send Cache-Control: no-store (plus Pragma: no-cache for legacy proxies).",
+        "For public static assets, set an explicit Cache-Control: public, max-age=... and include a content hash in the filename.",
+        "Document the caching policy per route so nothing is left to browser defaults."
+      ],
+      "informational": false,
+      "links": [
+        {
+          "title": "CodeGuard: no-store for session responses",
+          "url": "https://github.com/The-Art-of-Hacking/h4cker/blob/72e3da0fa1411ef754a5d61b59cb0f58bf64f5f4/.github/skills/codeguard/rules/codeguard-0-session-management-and-cookies.md#L51",
+          "source": "h4cker",
+          "sourceLabel": "h4cker",
+          "kind": "Fix guide"
+        },
+        {
+          "title": "CodeGuard: caching rules for sensitive data",
+          "url": "https://github.com/The-Art-of-Hacking/h4cker/blob/72e3da0fa1411ef754a5d61b59cb0f58bf64f5f4/.github/skills/codeguard/rules/codeguard-0-input-validation-injection.md#L97",
+          "source": "h4cker",
+          "sourceLabel": "h4cker",
+          "kind": "Fix guide"
+        },
+        {
+          "title": "OWASP Testing Guide v4 (PDF)",
+          "url": "https://github.com/DhanushNehru/Ultimate-Cybersecurity-Resources/blob/d0c05e526d3579d46584be26547e84d38bcbe48b/cybersecurity%20resources/pdf/Owasp%20Testing%20Guide%20v4%20(%20PDFDrive%20).pdf",
+          "source": "Ultimate-Cybersecurity-Resources",
+          "sourceLabel": "Ultimate-Cybersecurity-Resources",
+          "kind": "Further reading"
+        },
+        {
+          "title": "The Web Application Hacker's Handbook (PDF)",
+          "url": "https://github.com/DhanushNehru/Ultimate-Cybersecurity-Resources/blob/d0c05e526d3579d46584be26547e84d38bcbe48b/cybersecurity%20resources/pdf/The%20Web%20Application%20Hacker's%20Handbook%20-%20WordPress.com%20(%20PDFDrive%20).pdf",
+          "source": "Ultimate-Cybersecurity-Resources",
+          "sourceLabel": "Ultimate-Cybersecurity-Resources",
+          "kind": "Further reading"
+        }
+      ]
+    },
+    "informational": {
+      "label": "Informational finding",
+      "summary": "This is an informational ZAP finding: it describes the application (for example, that it is a modern web app) rather than reporting a vulnerability.",
+      "steps": [],
+      "informational": true,
+      "links": []
+    }
+  },
+  "rules": [
+    {
+      "pluginIds": [
+        "10038"
+      ],
+      "topic": "csp"
+    },
+    {
+      "pluginIds": [
+        "10098"
+      ],
+      "topic": "cors"
+    },
+    {
+      "pluginIds": [
+        "90004"
+      ],
+      "topic": "coop-coep"
+    },
+    {
+      "pluginIds": [
+        "10110"
+      ],
+      "topic": "dangerous-js"
+    },
+    {
+      "pluginIds": [
+        "10049"
+      ],
+      "topic": "caching"
+    },
+    {
+      "pluginIds": [
+        "10109"
+      ],
+      "topic": "informational"
+    },
+    {
+      "cwe": "693",
+      "keywords": [
+        "content security policy",
+        "csp"
+      ],
+      "topic": "csp"
+    },
+    {
+      "cwe": "693",
+      "keywords": [
+        "cross-origin-embedder",
+        "cross-origin-opener",
+        "coop",
+        "coep"
+      ],
+      "topic": "coop-coep"
+    },
+    {
+      "cwe": "264",
+      "keywords": [
+        "cross-domain",
+        "cors"
+      ],
+      "topic": "cors"
+    },
+    {
+      "cwe": "749",
+      "topic": "dangerous-js"
+    },
+    {
+      "cwe": "524",
+      "topic": "caching"
+    }
+  ]
+}
