@@ -45,8 +45,8 @@ ZAP by [Checkmarx](https://checkmarx.com/).
 | --- | --- | --- |
 | Content Security Policy (CSP) Header Not Set | Medium | Systemic |
 | Cross-Domain Misconfiguration | Medium | Systemic |
-| Cross-Origin-Embedder-Policy Header Missing or Invalid | Low | 5 |
-| Cross-Origin-Opener-Policy Header Missing or Invalid | Low | 5 |
+| Cross-Origin-Embedder-Policy Header Missing or Invalid | Low | Systemic |
+| Cross-Origin-Opener-Policy Header Missing or Invalid | Low | Systemic |
 | Dangerous JS Functions | Low | 2 |
 | Modern Web Application | Informational | Systemic |
 | Non-Storable Content | Informational | 1 |
@@ -77,15 +77,15 @@ Content Security Policy (CSP) is an added layer of security that helps to detect
   * Attack: ``
   * Evidence: ``
   * Other Info: ``
-* URL: http://127.0.0.1:3000/ftp
-  * Node Name: `http://127.0.0.1:3000/ftp`
+* URL: http://127.0.0.1:3000/ftp/coupons_2013.md.bak
+  * Node Name: `http://127.0.0.1:3000/ftp/coupons_2013.md.bak`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
   * Evidence: ``
   * Other Info: ``
-* URL: http://127.0.0.1:3000/ftp/coupons_2013.md.bak
-  * Node Name: `http://127.0.0.1:3000/ftp/coupons_2013.md.bak`
+* URL: http://127.0.0.1:3000/ftp/eastere.gg
+  * Node Name: `http://127.0.0.1:3000/ftp/eastere.gg`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -156,13 +156,6 @@ Web browser data loading may be possible, due to a Cross Origin Resource Sharing
   * Attack: ``
   * Evidence: `Access-Control-Allow-Origin: *`
   * Other Info: `The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing.`
-* URL: http://127.0.0.1:3000/chunk-DBPdFzgj.js
-  * Node Name: `http://127.0.0.1:3000/chunk-DBPdFzgj.js`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `Access-Control-Allow-Origin: *`
-  * Other Info: `The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing.`
 * URL: http://127.0.0.1:3000/robots.txt
   * Node Name: `http://127.0.0.1:3000/robots.txt`
   * Method: `GET`
@@ -172,6 +165,13 @@ Web browser data loading may be possible, due to a Cross Origin Resource Sharing
   * Other Info: `The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing.`
 * URL: http://127.0.0.1:3000/sitemap.xml
   * Node Name: `http://127.0.0.1:3000/sitemap.xml`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `Access-Control-Allow-Origin: *`
+  * Other Info: `The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing.`
+* URL: http://127.0.0.1:3000/styles.css
+  * Node Name: `http://127.0.0.1:3000/styles.css`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -245,8 +245,8 @@ Cross-Origin-Embedder-Policy header is a response header that prevents a documen
   * Evidence: ``
   * Other Info: ``
 
+Instances: Systemic
 
-Instances: 5
 
 ### Solution
 
@@ -297,8 +297,8 @@ Cross-Origin-Opener-Policy header is a response header that allows a site to con
   * Attack: ``
   * Evidence: ``
   * Other Info: ``
-* URL: http://127.0.0.1:3000/juice-shop/build/routes/fileServer.js:52:13
-  * Node Name: `http://127.0.0.1:3000/juice-shop/build/routes/fileServer.js:52:13`
+* URL: http://127.0.0.1:3000/juice-shop/build/routes/fileServer.js:68:18
+  * Node Name: `http://127.0.0.1:3000/juice-shop/build/routes/fileServer.js:68:18`
   * Method: `GET`
   * Parameter: `Cross-Origin-Opener-Policy`
   * Attack: ``
@@ -312,8 +312,8 @@ Cross-Origin-Opener-Policy header is a response header that allows a site to con
   * Evidence: ``
   * Other Info: ``
 
+Instances: Systemic
 
-Instances: 5
 
 ### Solution
 
@@ -441,8 +441,8 @@ The application appears to be a modern web application. If you need to explore i
       })});
   </script>`
   * Other Info: `No links have been found while there are scripts, which is an indication that this is a modern web application.`
-* URL: http://127.0.0.1:3000/juice-shop/node_modules/express/lib/router/index.js:365:14
-  * Node Name: `http://127.0.0.1:3000/juice-shop/node_modules/express/lib/router/index.js:365:14`
+* URL: http://127.0.0.1:3000/juice-shop/build/routes/fileServer.js:68:18
+  * Node Name: `http://127.0.0.1:3000/juice-shop/build/routes/fileServer.js:68:18`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -502,8 +502,8 @@ This is an informational alert and so no changes are required.
 
 The response contents are not storable by caching components such as proxy servers. If the response does not contain sensitive, personal or user-specific information, it may benefit from being stored and cached, to improve performance.
 
-* URL: http://127.0.0.1:3000/ftp/coupons_2013.md.bak
-  * Node Name: `http://127.0.0.1:3000/ftp/coupons_2013.md.bak`
+* URL: http://127.0.0.1:3000/ftp/eastere.gg
+  * Node Name: `http://127.0.0.1:3000/ftp/eastere.gg`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
