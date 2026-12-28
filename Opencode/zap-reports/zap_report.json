@@ -1,8 +1,8 @@
 {
 	"@programName": "ZAP",
 	"@version": "2.17.1",
-	"@generated": "Fri, 4 Dec 2026 06:42:41",
-	"created": "2026-12-04T06:42:41.209712743Z",
+	"@generated": "Mon, 28 Dec 2026 15:00:58",
+	"created": "2026-12-28T15:00:58.582040367Z",
 	"insights":[
 		{
 			"level": "Low",
@@ -10,7 +10,7 @@
 			"site": "",
 			"key": "insight.log.warn",
 			"description": "ZAP warnings logged - see the zap.log file for details",
-			"statistic": "5"
+			"statistic": "3"
 		},
 		{
 			"level": "Info",
@@ -106,7 +106,7 @@
 			"site": "http://127.0.0.1:3000",
 			"key": "insight.response.slow",
 			"description": "Percentage of slow responses",
-			"statistic": "71"
+			"statistic": "26"
 		}
 	],
 	"site":[ 
@@ -127,7 +127,7 @@
 					"desc": "<p>Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks, including Cross Site Scripting (XSS) and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page \u2014 covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.</p>",
 					"instances":[ 
 						{
-							"id": "2",
+							"id": "9",
 							"uri": "http://127.0.0.1:3000",
 							"nodeName": "http:\/\/127.0.0.1:3000",
 							"method": "GET",
@@ -138,6 +138,16 @@
 						},
 						{
 							"id": "38",
+							"uri": "http://127.0.0.1:3000/ftp",
+							"nodeName": "http:\/\/127.0.0.1:3000\/ftp",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "39",
 							"uri": "http://127.0.0.1:3000/ftp/coupons_2013.md.bak",
 							"nodeName": "http:\/\/127.0.0.1:3000\/ftp\/coupons_2013.md.bak",
 							"method": "GET",
@@ -147,7 +157,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "35",
+							"id": "40",
 							"uri": "http://127.0.0.1:3000/ftp/eastere.gg",
 							"nodeName": "http:\/\/127.0.0.1:3000\/ftp\/eastere.gg",
 							"method": "GET",
@@ -157,17 +167,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "36",
-							"uri": "http://127.0.0.1:3000/ftp/package-lock.json.bak",
-							"nodeName": "http:\/\/127.0.0.1:3000\/ftp\/package-lock.json.bak",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": ""
-						},
-						{
-							"id": "5",
+							"id": "6",
 							"uri": "http://127.0.0.1:3000/sitemap.xml",
 							"nodeName": "http:\/\/127.0.0.1:3000\/sitemap.xml",
 							"method": "GET",
@@ -197,17 +197,7 @@
 					"desc": "<p>Web browser data loading may be possible, due to a Cross Origin Resource Sharing (CORS) misconfiguration on the web server.</p>",
 					"instances":[ 
 						{
-							"id": "4",
-							"uri": "http://127.0.0.1:3000",
-							"nodeName": "http:\/\/127.0.0.1:3000",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "Access-Control-Allow-Origin: *",
-							"otherinfo": "The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing."
-						},
-						{
-							"id": "0",
+							"id": "2",
 							"uri": "http://127.0.0.1:3000/assets/public/favicon_js.ico",
 							"nodeName": "http:\/\/127.0.0.1:3000\/assets\/public\/favicon_js.ico",
 							"method": "GET",
@@ -217,7 +207,17 @@
 							"otherinfo": "The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing."
 						},
 						{
-							"id": "3",
+							"id": "4",
+							"uri": "http://127.0.0.1:3000/chunk-DBPdFzgj.js",
+							"nodeName": "http:\/\/127.0.0.1:3000\/chunk-DBPdFzgj.js",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Access-Control-Allow-Origin: *",
+							"otherinfo": "The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing."
+						},
+						{
+							"id": "0",
 							"uri": "http://127.0.0.1:3000/robots.txt",
 							"nodeName": "http:\/\/127.0.0.1:3000\/robots.txt",
 							"method": "GET",
@@ -227,9 +227,9 @@
 							"otherinfo": "The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing."
 						},
 						{
-							"id": "7",
-							"uri": "http://127.0.0.1:3000/sitemap.xml",
-							"nodeName": "http:\/\/127.0.0.1:3000\/sitemap.xml",
+							"id": "1",
+							"uri": "http://127.0.0.1:3000/rolldown-runtime-BoHGiXSq.js",
+							"nodeName": "http:\/\/127.0.0.1:3000\/rolldown-runtime-BoHGiXSq.js",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -237,7 +237,7 @@
 							"otherinfo": "The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing."
 						},
 						{
-							"id": "1",
+							"id": "3",
 							"uri": "http://127.0.0.1:3000/styles.css",
 							"nodeName": "http:\/\/127.0.0.1:3000\/styles.css",
 							"method": "GET",
@@ -254,7 +254,7 @@
 					"reference": "<p>https://vulncat.fortify.com/en/detail?category=HTML5&subcategory=Overly%20Permissive%20CORS%20Policy</p>",
 					"cweid": "264",
 					"wascid": "14",
-					"sourceid": "1"
+					"sourceid": "19"
 				},
 				{
 					"pluginid": "90004",
@@ -277,7 +277,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "49",
+							"id": "51",
 							"uri": "http://127.0.0.1:3000/",
 							"nodeName": "http:\/\/127.0.0.1:3000\/",
 							"method": "GET",
@@ -287,7 +287,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "43",
+							"id": "44",
 							"uri": "http://127.0.0.1:3000/ftp",
 							"nodeName": "http:\/\/127.0.0.1:3000\/ftp",
 							"method": "GET",
@@ -298,8 +298,8 @@
 						},
 						{
 							"id": "53",
-							"uri": "http://127.0.0.1:3000/juice-shop/build/routes/fileServer.js:52:13",
-							"nodeName": "http:\/\/127.0.0.1:3000\/juice-shop\/build\/routes\/fileServer.js:52:13",
+							"uri": "http://127.0.0.1:3000/juice-shop/node_modules/express/lib/router/layer.js:95:5",
+							"nodeName": "http:\/\/127.0.0.1:3000\/juice-shop\/node_modules\/express\/lib\/router\/layer.js:95:5",
 							"method": "GET",
 							"param": "Cross-Origin-Embedder-Policy",
 							"attack": "",
@@ -307,7 +307,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "27",
+							"id": "26",
 							"uri": "http://127.0.0.1:3000/sitemap.xml",
 							"nodeName": "http:\/\/127.0.0.1:3000\/sitemap.xml",
 							"method": "GET",
@@ -318,13 +318,13 @@
 						}
 					],
 					"count": "5",
-					"systemic": true,
+					"systemic": false,
 					"solution": "<p>Ensure that the application/web server sets the Cross-Origin-Embedder-Policy header appropriately, and that it sets the Cross-Origin-Embedder-Policy header to 'require-corp' for documents.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Embedder-Policy header (https://caniuse.com/mdn-http_headers_cross-origin-embedder-policy).</p>",
 					"otherinfo": "",
 					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy</p>",
 					"cweid": "693",
 					"wascid": "14",
-					"sourceid": "6"
+					"sourceid": "8"
 				},
 				{
 					"pluginid": "90004",
@@ -347,7 +347,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "51",
+							"id": "52",
 							"uri": "http://127.0.0.1:3000/",
 							"nodeName": "http:\/\/127.0.0.1:3000\/",
 							"method": "GET",
@@ -357,7 +357,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "45",
+							"id": "46",
 							"uri": "http://127.0.0.1:3000/ftp",
 							"nodeName": "http:\/\/127.0.0.1:3000\/ftp",
 							"method": "GET",
@@ -367,9 +367,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "55",
-							"uri": "http://127.0.0.1:3000/juice-shop/build/routes/fileServer.js:68:18",
-							"nodeName": "http:\/\/127.0.0.1:3000\/juice-shop\/build\/routes\/fileServer.js:68:18",
+							"id": "56",
+							"uri": "http://127.0.0.1:3000/juice-shop/node_modules/express/lib/router/layer.js:95:5",
+							"nodeName": "http:\/\/127.0.0.1:3000\/juice-shop\/node_modules\/express\/lib\/router\/layer.js:95:5",
 							"method": "GET",
 							"param": "Cross-Origin-Opener-Policy",
 							"attack": "",
@@ -377,7 +377,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "31",
+							"id": "27",
 							"uri": "http://127.0.0.1:3000/sitemap.xml",
 							"nodeName": "http:\/\/127.0.0.1:3000\/sitemap.xml",
 							"method": "GET",
@@ -388,13 +388,13 @@
 						}
 					],
 					"count": "5",
-					"systemic": true,
+					"systemic": false,
 					"solution": "<p>Ensure that the application/web server sets the Cross-Origin-Opener-Policy header appropriately, and that it sets the Cross-Origin-Opener-Policy header to 'same-origin' for documents.</p><p>'same-origin-allow-popups' is considered as less secured and should be avoided.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Opener-Policy header (https://caniuse.com/mdn-http_headers_cross-origin-opener-policy).</p>",
 					"otherinfo": "",
 					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Opener-Policy</p>",
 					"cweid": "693",
 					"wascid": "14",
-					"sourceid": "6"
+					"sourceid": "8"
 				},
 				{
 					"pluginid": "10110",
@@ -407,7 +407,7 @@
 					"desc": "<p>A dangerous JS function seems to be in use that would leave the site vulnerable.</p>",
 					"instances":[ 
 						{
-							"id": "63",
+							"id": "36",
 							"uri": "http://127.0.0.1:3000/chunk-ChpS9ZCw.js",
 							"nodeName": "http:\/\/127.0.0.1:3000\/chunk-ChpS9ZCw.js",
 							"method": "GET",
@@ -417,7 +417,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "64",
+							"id": "37",
 							"uri": "http://127.0.0.1:3000/main.js",
 							"nodeName": "http:\/\/127.0.0.1:3000\/main.js",
 							"method": "GET",
@@ -457,7 +457,7 @@
 							"otherinfo": "No links have been found while there are scripts, which is an indication that this is a modern web application."
 						},
 						{
-							"id": "46",
+							"id": "49",
 							"uri": "http://127.0.0.1:3000/",
 							"nodeName": "http:\/\/127.0.0.1:3000\/",
 							"method": "GET",
@@ -467,9 +467,9 @@
 							"otherinfo": "No links have been found while there are scripts, which is an indication that this is a modern web application."
 						},
 						{
-							"id": "50",
-							"uri": "http://127.0.0.1:3000/juice-shop/build/routes/fileServer.js:52:13",
-							"nodeName": "http:\/\/127.0.0.1:3000\/juice-shop\/build\/routes\/fileServer.js:52:13",
+							"id": "55",
+							"uri": "http://127.0.0.1:3000/juice-shop/node_modules/express/lib/router/index.js:286:9",
+							"nodeName": "http:\/\/127.0.0.1:3000\/juice-shop\/node_modules\/express\/lib\/router\/index.js:286:9",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -477,9 +477,9 @@
 							"otherinfo": "No links have been found while there are scripts, which is an indication that this is a modern web application."
 						},
 						{
-							"id": "52",
-							"uri": "http://127.0.0.1:3000/juice-shop/build/routes/fileServer.js:68:18",
-							"nodeName": "http:\/\/127.0.0.1:3000\/juice-shop\/build\/routes\/fileServer.js:68:18",
+							"id": "50",
+							"uri": "http://127.0.0.1:3000/juice-shop/node_modules/express/lib/router/layer.js:95:5",
+							"nodeName": "http:\/\/127.0.0.1:3000\/juice-shop\/node_modules\/express\/lib\/router\/layer.js:95:5",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -505,36 +505,6 @@
 					"cweid": "-1",
 					"wascid": "-1",
 					"sourceid": "1"
-				},
-				{
-					"pluginid": "10049",
-					"alertRef": "10049-1",
-					"alert": "Non-Storable Content",
-					"name": "Non-Storable Content",
-					"riskcode": "0",
-					"confidence": "2",
-					"riskdesc": "Informational (Medium)",
-					"desc": "<p>The response contents are not storable by caching components such as proxy servers. If the response does not contain sensitive, personal or user-specific information, it may benefit from being stored and cached, to improve performance.</p>",
-					"instances":[ 
-						{
-							"id": "37",
-							"uri": "http://127.0.0.1:3000/ftp/eastere.gg",
-							"nodeName": "http:\/\/127.0.0.1:3000\/ftp\/eastere.gg",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "403",
-							"otherinfo": ""
-						}
-					],
-					"count": "1",
-					"systemic": false,
-					"solution": "<p>The content may be marked as storable by ensuring that the following conditions are satisfied:</p><p>The request method must be understood by the cache and defined as being cacheable (\"GET\", \"HEAD\", and \"POST\" are currently defined as cacheable)</p><p>The response status code must be understood by the cache (one of the 1XX, 2XX, 3XX, 4XX, or 5XX response classes are generally understood)</p><p>The \"no-store\" cache directive must not appear in the request or response header fields</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"private\" response directive must not appear in the response</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"Authorization\" header field must not appear in the request, unless the response explicitly allows it (using one of the \"must-revalidate\", \"public\", or \"s-maxage\" Cache-Control response directives)</p><p>In addition to the conditions above, at least one of the following conditions must also be satisfied by the response:</p><p>It must contain an \"Expires\" header field</p><p>It must contain a \"max-age\" response directive</p><p>For \"shared\" caches such as \"proxy\" caches, it must contain a \"s-maxage\" response directive</p><p>It must contain a \"Cache Control Extension\" that allows it to be cached</p><p>It must have a status code that is defined as cacheable by default (200, 203, 204, 206, 300, 301, 404, 405, 410, 414, 501).</p>",
-					"otherinfo": "",
-					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
-					"cweid": "524",
-					"wascid": "13",
-					"sourceid": "43"
 				},
 				{
 					"pluginid": "10049",
@@ -564,7 +534,7 @@
 					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
 					"cweid": "524",
 					"wascid": "13",
-					"sourceid": "7"
+					"sourceid": "6"
 				},
 				{
 					"pluginid": "10049",
@@ -577,7 +547,7 @@
 					"desc": "<p>The response contents are storable by caching components such as proxy servers, but will not be retrieved directly from the cache, without validating the request upstream, in response to similar requests from other users.</p>",
 					"instances":[ 
 						{
-							"id": "18",
+							"id": "21",
 							"uri": "http://127.0.0.1:3000/assets/public/favicon_js.ico",
 							"nodeName": "http:\/\/127.0.0.1:3000\/assets\/public\/favicon_js.ico",
 							"method": "GET",
@@ -587,7 +557,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "20",
+							"id": "22",
 							"uri": "http://127.0.0.1:3000/chunk-DBPdFzgj.js",
 							"nodeName": "http:\/\/127.0.0.1:3000\/chunk-DBPdFzgj.js",
 							"method": "GET",
@@ -597,9 +567,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "22",
-							"uri": "http://127.0.0.1:3000/polyfills.js",
-							"nodeName": "http:\/\/127.0.0.1:3000\/polyfills.js",
+							"id": "20",
+							"uri": "http://127.0.0.1:3000/rolldown-runtime-BoHGiXSq.js",
+							"nodeName": "http:\/\/127.0.0.1:3000\/rolldown-runtime-BoHGiXSq.js",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -607,9 +577,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "21",
-							"uri": "http://127.0.0.1:3000/rolldown-runtime-BoHGiXSq.js",
-							"nodeName": "http:\/\/127.0.0.1:3000\/rolldown-runtime-BoHGiXSq.js",
+							"id": "18",
+							"uri": "http://127.0.0.1:3000/scripts.js",
+							"nodeName": "http:\/\/127.0.0.1:3000\/scripts.js",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -634,7 +604,7 @@
 					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
 					"cweid": "524",
 					"wascid": "13",
-					"sourceid": "23"
+					"sourceid": "19"
 				}
 			]
 		}

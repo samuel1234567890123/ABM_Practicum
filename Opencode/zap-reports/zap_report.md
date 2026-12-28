@@ -10,7 +10,7 @@ ZAP by [Checkmarx](https://checkmarx.com/).
 | High | 0 |
 | Medium | 2 |
 | Low | 3 |
-| Informational | 4 |
+| Informational | 3 |
 
 
 
@@ -19,7 +19,7 @@ ZAP by [Checkmarx](https://checkmarx.com/).
 
 | Level | Reason | Site | Description | Statistic |
 | --- | --- | --- | --- | --- |
-| Low | Warning |  | ZAP warnings logged - see the zap.log file for details | 5    |
+| Low | Warning |  | ZAP warnings logged - see the zap.log file for details | 3    |
 | Info | Informational | http://127.0.0.1:3000 | Percentage of responses with status code 2xx | 93 % |
 | Info | Informational | http://127.0.0.1:3000 | Percentage of responses with status code 4xx | 6 % |
 | Info | Informational | http://127.0.0.1:3000 | Percentage of endpoints with content type application/javascript | 7 % |
@@ -31,7 +31,7 @@ ZAP by [Checkmarx](https://checkmarx.com/).
 | Info | Informational | http://127.0.0.1:3000 | Percentage of endpoints with content type text/plain | 1 % |
 | Info | Informational | http://127.0.0.1:3000 | Percentage of endpoints with method GET | 100 % |
 | Info | Informational | http://127.0.0.1:3000 | Count of total endpoints | 93    |
-| Info | Informational | http://127.0.0.1:3000 | Percentage of slow responses | 71 % |
+| Info | Informational | http://127.0.0.1:3000 | Percentage of slow responses | 26 % |
 
 
 
@@ -45,11 +45,10 @@ ZAP by [Checkmarx](https://checkmarx.com/).
 | --- | --- | --- |
 | Content Security Policy (CSP) Header Not Set | Medium | Systemic |
 | Cross-Domain Misconfiguration | Medium | Systemic |
-| Cross-Origin-Embedder-Policy Header Missing or Invalid | Low | Systemic |
-| Cross-Origin-Opener-Policy Header Missing or Invalid | Low | Systemic |
+| Cross-Origin-Embedder-Policy Header Missing or Invalid | Low | 5 |
+| Cross-Origin-Opener-Policy Header Missing or Invalid | Low | 5 |
 | Dangerous JS Functions | Low | 2 |
 | Modern Web Application | Informational | Systemic |
-| Non-Storable Content | Informational | 1 |
 | Storable and Cacheable Content | Informational | 1 |
 | Storable but Non-Cacheable Content | Informational | Systemic |
 
@@ -77,6 +76,13 @@ Content Security Policy (CSP) is an added layer of security that helps to detect
   * Attack: ``
   * Evidence: ``
   * Other Info: ``
+* URL: http://127.0.0.1:3000/ftp
+  * Node Name: `http://127.0.0.1:3000/ftp`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: ``
+  * Other Info: ``
 * URL: http://127.0.0.1:3000/ftp/coupons_2013.md.bak
   * Node Name: `http://127.0.0.1:3000/ftp/coupons_2013.md.bak`
   * Method: `GET`
@@ -86,13 +92,6 @@ Content Security Policy (CSP) is an added layer of security that helps to detect
   * Other Info: ``
 * URL: http://127.0.0.1:3000/ftp/eastere.gg
   * Node Name: `http://127.0.0.1:3000/ftp/eastere.gg`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: ``
-  * Other Info: ``
-* URL: http://127.0.0.1:3000/ftp/package-lock.json.bak
-  * Node Name: `http://127.0.0.1:3000/ftp/package-lock.json.bak`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -142,15 +141,15 @@ Ensure that your web server, application server, load balancer, etc. is configur
 
 Web browser data loading may be possible, due to a Cross Origin Resource Sharing (CORS) misconfiguration on the web server.
 
-* URL: http://127.0.0.1:3000
-  * Node Name: `http://127.0.0.1:3000`
+* URL: http://127.0.0.1:3000/assets/public/favicon_js.ico
+  * Node Name: `http://127.0.0.1:3000/assets/public/favicon_js.ico`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
   * Evidence: `Access-Control-Allow-Origin: *`
   * Other Info: `The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing.`
-* URL: http://127.0.0.1:3000/assets/public/favicon_js.ico
-  * Node Name: `http://127.0.0.1:3000/assets/public/favicon_js.ico`
+* URL: http://127.0.0.1:3000/chunk-DBPdFzgj.js
+  * Node Name: `http://127.0.0.1:3000/chunk-DBPdFzgj.js`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -163,8 +162,8 @@ Web browser data loading may be possible, due to a Cross Origin Resource Sharing
   * Attack: ``
   * Evidence: `Access-Control-Allow-Origin: *`
   * Other Info: `The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing.`
-* URL: http://127.0.0.1:3000/sitemap.xml
-  * Node Name: `http://127.0.0.1:3000/sitemap.xml`
+* URL: http://127.0.0.1:3000/rolldown-runtime-BoHGiXSq.js
+  * Node Name: `http://127.0.0.1:3000/rolldown-runtime-BoHGiXSq.js`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -230,8 +229,8 @@ Cross-Origin-Embedder-Policy header is a response header that prevents a documen
   * Attack: ``
   * Evidence: ``
   * Other Info: ``
-* URL: http://127.0.0.1:3000/juice-shop/build/routes/fileServer.js:52:13
-  * Node Name: `http://127.0.0.1:3000/juice-shop/build/routes/fileServer.js:52:13`
+* URL: http://127.0.0.1:3000/juice-shop/node_modules/express/lib/router/layer.js:95:5
+  * Node Name: `http://127.0.0.1:3000/juice-shop/node_modules/express/lib/router/layer.js:95:5`
   * Method: `GET`
   * Parameter: `Cross-Origin-Embedder-Policy`
   * Attack: ``
@@ -245,8 +244,8 @@ Cross-Origin-Embedder-Policy header is a response header that prevents a documen
   * Evidence: ``
   * Other Info: ``
 
-Instances: Systemic
 
+Instances: 5
 
 ### Solution
 
@@ -297,8 +296,8 @@ Cross-Origin-Opener-Policy header is a response header that allows a site to con
   * Attack: ``
   * Evidence: ``
   * Other Info: ``
-* URL: http://127.0.0.1:3000/juice-shop/build/routes/fileServer.js:68:18
-  * Node Name: `http://127.0.0.1:3000/juice-shop/build/routes/fileServer.js:68:18`
+* URL: http://127.0.0.1:3000/juice-shop/node_modules/express/lib/router/layer.js:95:5
+  * Node Name: `http://127.0.0.1:3000/juice-shop/node_modules/express/lib/router/layer.js:95:5`
   * Method: `GET`
   * Parameter: `Cross-Origin-Opener-Policy`
   * Attack: ``
@@ -312,8 +311,8 @@ Cross-Origin-Opener-Policy header is a response header that allows a site to con
   * Evidence: ``
   * Other Info: ``
 
-Instances: Systemic
 
+Instances: 5
 
 ### Solution
 
@@ -423,8 +422,8 @@ The application appears to be a modern web application. If you need to explore i
       })});
   </script>`
   * Other Info: `No links have been found while there are scripts, which is an indication that this is a modern web application.`
-* URL: http://127.0.0.1:3000/juice-shop/build/routes/fileServer.js:52:13
-  * Node Name: `http://127.0.0.1:3000/juice-shop/build/routes/fileServer.js:52:13`
+* URL: http://127.0.0.1:3000/juice-shop/node_modules/express/lib/router/index.js:286:9
+  * Node Name: `http://127.0.0.1:3000/juice-shop/node_modules/express/lib/router/index.js:286:9`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -441,8 +440,8 @@ The application appears to be a modern web application. If you need to explore i
       })});
   </script>`
   * Other Info: `No links have been found while there are scripts, which is an indication that this is a modern web application.`
-* URL: http://127.0.0.1:3000/juice-shop/build/routes/fileServer.js:68:18
-  * Node Name: `http://127.0.0.1:3000/juice-shop/build/routes/fileServer.js:68:18`
+* URL: http://127.0.0.1:3000/juice-shop/node_modules/express/lib/router/layer.js:95:5
+  * Node Name: `http://127.0.0.1:3000/juice-shop/node_modules/express/lib/router/layer.js:95:5`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -489,57 +488,6 @@ This is an informational alert and so no changes are required.
 
 
 
-
-#### Source ID: 3
-
-### [ Non-Storable Content ](https://www.zaproxy.org/docs/alerts/10049/)
-
-
-
-##### Informational (Medium)
-
-### Description
-
-The response contents are not storable by caching components such as proxy servers. If the response does not contain sensitive, personal or user-specific information, it may benefit from being stored and cached, to improve performance.
-
-* URL: http://127.0.0.1:3000/ftp/eastere.gg
-  * Node Name: `http://127.0.0.1:3000/ftp/eastere.gg`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `403`
-  * Other Info: ``
-
-
-Instances: 1
-
-### Solution
-
-The content may be marked as storable by ensuring that the following conditions are satisfied:
-The request method must be understood by the cache and defined as being cacheable ("GET", "HEAD", and "POST" are currently defined as cacheable)
-The response status code must be understood by the cache (one of the 1XX, 2XX, 3XX, 4XX, or 5XX response classes are generally understood)
-The "no-store" cache directive must not appear in the request or response header fields
-For caching by "shared" caches such as "proxy" caches, the "private" response directive must not appear in the response
-For caching by "shared" caches such as "proxy" caches, the "Authorization" header field must not appear in the request, unless the response explicitly allows it (using one of the "must-revalidate", "public", or "s-maxage" Cache-Control response directives)
-In addition to the conditions above, at least one of the following conditions must also be satisfied by the response:
-It must contain an "Expires" header field
-It must contain a "max-age" response directive
-For "shared" caches such as "proxy" caches, it must contain a "s-maxage" response directive
-It must contain a "Cache Control Extension" that allows it to be cached
-It must have a status code that is defined as cacheable by default (200, 203, 204, 206, 300, 301, 404, 405, 410, 414, 501).
-
-### Reference
-
-
-* [ https://datatracker.ietf.org/doc/html/rfc7234 ](https://datatracker.ietf.org/doc/html/rfc7234)
-* [ https://datatracker.ietf.org/doc/html/rfc7231 ](https://datatracker.ietf.org/doc/html/rfc7231)
-* [ https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html ](https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html)
-
-
-#### CWE Id: [ 524 ](https://cwe.mitre.org/data/definitions/524.html)
-
-
-#### WASC Id: 13
 
 #### Source ID: 3
 
@@ -611,15 +559,15 @@ The response contents are storable by caching components such as proxy servers, 
   * Attack: ``
   * Evidence: `max-age=0`
   * Other Info: ``
-* URL: http://127.0.0.1:3000/polyfills.js
-  * Node Name: `http://127.0.0.1:3000/polyfills.js`
+* URL: http://127.0.0.1:3000/rolldown-runtime-BoHGiXSq.js
+  * Node Name: `http://127.0.0.1:3000/rolldown-runtime-BoHGiXSq.js`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
   * Evidence: `max-age=0`
   * Other Info: ``
-* URL: http://127.0.0.1:3000/rolldown-runtime-BoHGiXSq.js
-  * Node Name: `http://127.0.0.1:3000/rolldown-runtime-BoHGiXSq.js`
+* URL: http://127.0.0.1:3000/scripts.js
+  * Node Name: `http://127.0.0.1:3000/scripts.js`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
