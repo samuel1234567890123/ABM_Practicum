@@ -1,7 +1,7 @@
 # Practicum Log
 
 ## Week 01
-- **Dates:** 2026-12-02
+- **Dates:** 2026-11-30
 - **Focus:** Environment and access setup
 - **Activities:**
   - Configured the Near AI account used for the local coding agent.
@@ -13,7 +13,7 @@
   - Kept all work local; no production targets were touched.
 
 ## Week 02
-- **Dates:** 2026-12-02
+- **Dates:** 2026-12-07
 - **Focus:** Tooling and workspace setup
 - **Activities:**
   - Set up the OpenCode terminal workflow.
@@ -25,7 +25,7 @@
   - The repository started with no commits, so all project files are new work.
 
 ## Week 03
-- **Dates:** 2026-12-02
+- **Dates:** 2026-12-14
 - **Focus:** Baseline OWASP ZAP scan
 - **Activities:**
   - Started the local OWASP Juice Shop container on `127.0.0.1:3000`.
@@ -37,7 +37,7 @@
   - Exit code 2 means warnings, not a failed scan.
 
 ## Week 04
-- **Dates:** 2026-12-02
+- **Dates:** 2026-12-21
 - **Focus:** Dashboard v1
 - **Activities:**
   - Built a Node 26 HTTP server and a vanilla HTML/CSS/JavaScript dashboard.
@@ -49,7 +49,7 @@
   - The next step was to make the results actionable and to integrate the assignment resources.
 
 ## Week 05
-- **Dates:** 2026-12-03 – 2026-12-04
+- **Dates:** 2026-12-28 – 2027-01-01
 - **Focus:** Resource integration, Gemini research, triage, and submission packaging
 - **Activities:**
   - Vendored `h4cker`, `Ultimate-Cybersecurity-Resources`, and `AI-agents-for-cybersecurity` as read-only references.
