@@ -57,6 +57,7 @@
   - Ran Gemini 4 Hydrogen (High) through the local Antigravity CLI in read-only plan mode; saved the prompt, raw transcript, and reviewed report under `docs/`.
   - Added request-evidence chips, Gemini triage prompt generation, analyst status/notes, optional Ollama support, and the scan-diff badge.
   - Ran an end-to-end Gemini triage demo on the CSP finding; it returned valid JSON in 17.1s.
+  - Re-ran the OWASP ZAP baseline on 2026-12-28 (62 pass / 6 warnings / 0 failures) and rebuilt the final submission package.
   - Wrote the README, this log, the scope, and prepared the submission package.
 - **Screenshots:** `screenshots/week-05/`
 - **Notes / Reflections:**

@@ -160,7 +160,7 @@ The local Antigravity CLI was used in read-only plan mode for the research task.
 - Historical-scan findings also generate prompts.
 - Invalid triage status returns HTTP 400.
 - End-to-end Gemini triage demo returned valid JSON in 17.1 seconds.
-- Latest scan: 62 pass / 6 warn / 0 fail, ZAP 2.17.1, ~58–85 seconds depending on the run. The live demo added one new informational finding (`Non-Storable Content`), and the diff badge correctly showed **+1 new**.
+- Final scan (2026-12-28): 62 pass / 6 warn / 0 fail, ZAP 2.17.1, ~58–85 seconds depending on the run. The live demo added one new informational finding (`Non-Storable Content`), and the diff badge correctly showed **+1 new**.
 
 ## Project structure
 
